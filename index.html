@@ -974,7 +974,7 @@
                 <th class="num">% Cump. T0</th>
                 <th class="num">En Ejecución</th>
                 <th class="num">Pendientes</th>
-                <th class="num">Susp. / Fallidas</th>
+                <th class="num">Suspendidas</th>
                 <th class="num">Proyección</th>
                 <th class="num">Estimación</th>
                 <th class="num">Cumpl. vs Proy.</th>
@@ -1401,7 +1401,8 @@
         kpi: { comp: 'Completadas (% Cump. T0)', ejecSub: (i, r) => `${fmtInt(i)} Iniciadas + ${fmtInt(r)} En ruta`, pendSub: 'Por gestionar en agenda' },
         textos: {},
         nota: 'Suspendidas = peticiones en estado Suspendido de BD_Averias_Coltel con su "Código Suspendida Reparación (Masivo)". ' +
-              'Las peticiones sin fecha de cita ("-") aparecen en la fecha "Sin fecha".',
+              'Al filtrar el día más reciente se suman las peticiones sin fecha de cita ("-"); también se pueden ver solas eligiendo "Sin fecha". ' +
+              'El análisis de suspendidas solo toma peticiones con fecha.',
         placeholder: 'Ej. técnico, INCIDENCIABA, CLIENTE AUSENTE...'
       },
       TIGO: {
@@ -1413,21 +1414,21 @@
         tipoDefecto: null,
         subContiene: null,
         paretoSoloSusp: true,                // el motivo de fallida solo existe en las órdenes fallidas
-        estados: { 'Completado': 'Finalizado', 'Iniciado': 'En sitio', 'en ruta': 'En camino', 'Pendiente': 'Pendiente', 'Suspendido': 'Fallida' },
-        susp: { plural: 'fallidas', titulo: 'Fallidas con Visita', sub: 'Visita sin reparación (motivo de fallida)', cod: 'motivo', sinCod: 'Sin motivo registrado' },
-        kpi: { comp: 'Finalizadas (% Cump. T0)', ejecSub: (i, r) => `${fmtInt(i)} En sitio + ${fmtInt(r)} En camino`, pendSub: 'Despachado · Aceptado · Asignado' },
+        estados: { 'Completado': 'Finalizado', 'Iniciado': 'En sitio', 'en ruta': 'En camino', 'Pendiente': 'Pendiente', 'Suspendido': 'Suspendido' },
+        susp: { plural: 'suspendidas', titulo: 'Suspendidas', sub: 'Pendiente · Fallido con/sin visita · Cancelado en ruta', cod: 'motivo', sinCod: 'Sin motivo registrado' },
+        kpi: { comp: 'Finalizadas (% Cump. T0)', ejecSub: (i, r) => `${fmtInt(i)} En sitio + ${fmtInt(r)} En camino`, pendSub: 'Despachado · Asignado · Aceptado · Abierto' },
         textos: {
           'lbl-tipo': 'Tecnología',
           'lbl-subtipo': 'Tipo de Trabajo',
-          'top10': 'Top 10 Motivos de Fallida',
+          'top10': 'Top 10 Motivos · Suspendidas Tigo',
           'cero': 'Técnicos con 0 Finalizadas por Departamento',
           'cola': 'Cola Activa en Terreno (En sitio · En camino · Pendiente)',
           'qf-zero': 'Sin Finalizadas (0)',
-          'qf-susp': 'Con Fallidas',
+          'qf-susp': 'Con Suspendidas',
           'qf-act': 'Activos (En sitio / En camino)'
         },
         nota: 'Equivalencias de estado Tigo → tablero: Finalizado = Completado · En sitio = Iniciado · En camino = En ruta · ' +
-              'Despachado, Aceptado y Asignado = Pendiente · Fallida con visita = Suspendido. Tecnología se toma del Tipo de trabajo local (HFC / GPON / No especificada). ' +
+              'Despachado, Asignado, Aceptado y Abierto = Pendiente · Pendiente (Tigo), Fallido con visita, Fallido sin visita y Cancelado en ruta = Suspendido. Tecnología se toma del Tipo de trabajo local (HFC / GPON / No especificada). ' +
               'El territorio "Otros Municipios Norte" se suma a LA GUAJIRA.',
         placeholder: 'Ej. nombre del técnico, REPARACION INTERNET, CLIENTE AUSENTE...'
       }
@@ -1439,26 +1440,26 @@
       tipoDefecto: null,
       subContiene: null,
       paretoSoloSusp: true,
-      estados: { 'Completado': 'Completado', 'Iniciado': 'Iniciado / En sitio', 'en ruta': 'En ruta / En camino', 'Pendiente': 'Pendiente', 'Suspendido': 'Suspendido / Fallida' },
-      susp: { plural: 'suspendidas/fallidas', titulo: 'Suspendidas / Fallidas', sub: 'Coltel suspendidas + Tigo fallidas con visita', cod: 'código', sinCod: 'Sin código / motivo' },
-      kpi: { comp: 'Completadas (% Cump. T0)', ejecSub: (i, r) => `${fmtInt(i)} Iniciadas/En sitio + ${fmtInt(r)} En ruta/En camino`, pendSub: 'Coltel pendientes + Tigo despachado/aceptado/asignado' },
+      estados: { 'Completado': 'Completado', 'Iniciado': 'Iniciado / En sitio', 'en ruta': 'En ruta / En camino', 'Pendiente': 'Pendiente', 'Suspendido': 'Suspendido' },
+      susp: { plural: 'suspendidas', titulo: 'Suspendidas', sub: 'Coltel + Tigo (estados homologados)', cod: 'código', sinCod: 'Sin código / motivo' },
+      kpi: { comp: 'Completadas (% Cump. T0)', ejecSub: (i, r) => `${fmtInt(i)} Iniciadas/En sitio + ${fmtInt(r)} En ruta/En camino`, pendSub: 'Coltel pendientes + Tigo despachado/asignado/aceptado/abierto' },
       textos: {
         'lbl-tipo': 'Tipo de Actividad / Tecnología',
         'lbl-subtipo': 'Subtipo / Tipo de Trabajo',
-        'top10': 'Top 10 Motivos · Suspendidas Coltel y Fallidas Tigo',
+        'top10': 'Top 10 Motivos · Suspendidas Coltel y Tigo',
         'cola': 'Cola Activa en Terreno · Coltel + Tigo',
-        'qf-susp': 'Con Suspensiones / Fallidas'
+        'qf-susp': 'Con Suspendidas'
       },
       nota: 'Vista unificada (Coltel + Tigo). Tipo y Subtipo filtran solo a la operación que tiene ese valor. ' +
             '"Más reciente de cada operación" toma el último día de cada corte. Estados Tigo: Finalizado = Completado · En sitio = Iniciado · En camino = En ruta · ' +
-            'Despachado, Aceptado y Asignado = Pendiente · Fallida con visita = Suspendido.',
+            'Despachado, Asignado, Aceptado y Abierto = Pendiente · Pendiente (Tigo), Fallido con/sin visita y Cancelado en ruta = Suspendido.',
       placeholder: 'Ej. técnico, INCIDENCIABA, REPARACION INTERNET, CLIENTE AUSENTE...'
     };
     const esUnificada = () => state.operador === 'UNIFICADA';
     const cfg = () => esUnificada() ? VISTA_UNIFICADA : (OPERADORES[state.operador] || OPERADORES.COLTEL);
     const lblEstado = (e) => cfg().estados[e] || e;
     const subContiene = () => cfg().subContiene;
-    const APP_VERSION = 'R-2026.12.12-1';
+    const APP_VERSION = 'R-2026.12.12-2';
 
     // Proyección y estimación del día
     const PROY_POR_TECNICO = 6;       // Proyección de reparaciones = Técnicos × 6
@@ -1851,11 +1852,13 @@
 
     function estadoTigo(v) {
       const n = normTxt(v);
+      // Homologación Tigo → Coltel (reparaciones)
       if (n === 'FINALIZADO' || n === 'COMPLETADO') return 'Completado';
       if (n === 'EN SITIO') return 'Iniciado';
       if (n === 'EN CAMINO') return 'en ruta';
-      if (['DESPACHADO', 'ACEPTADO', 'ASIGNADO', 'PROGRAMADO', 'NUEVO', 'NINGUNO', ''].includes(n)) return 'Pendiente';
-      if (n.startsWith('FALLIDA')) return 'Suspendido';
+      if (['DESPACHADO', 'ASIGNADO', 'ACEPTADO', 'ABIERTO', ''].includes(n)) return 'Pendiente';
+      // Pendiente (estado Tigo), Fallido/Fallida con visita, Fallido/Fallida sin visita y Cancelado en ruta = Suspendido
+      if (n === 'PENDIENTE' || n.startsWith('FALLID') || n === 'CANCELADO EN RUTA') return 'Suspendido';
       return String(v).trim();   // estado no previsto: se muestra tal cual
     }
 
@@ -2100,6 +2103,12 @@
         ap[op] = { ta: filtroAplica(tipos, 'ta', op), so: filtroAplica(subtipos, 'so', op) };
       });
 
+      // Coltel: al filtrar el día más reciente (hoy) se suman también las peticiones sin fecha de cita ("-")
+      const latColtel = unif ? state.unif.latest.COLTEL
+        : (state.operador === 'COLTEL' ? getFechaMasReciente(state.rawData) : null);
+      const diaColtel = fecha === 'LATEST' ? latColtel : fecha;
+      const sumaSinFecha = !!latColtel && diaColtel === latColtel;
+
       return filas.filter(r => {
         const a = ap[unif ? r.op : '_'];
         if (unif && ops.size > 0 && !ops.has(r.op)) return false;
@@ -2108,8 +2117,12 @@
         if (a.so && !subtipos.has(r.so)) return false;
         if (franjas.size > 0 && !franjas.has(r.fh)) return false;
         if (estados.size > 0 && !estados.has(r.e)) return false;
-        if (fecha === 'LATEST') { if (r.f !== state.unif.latest[r.op]) return false; }
-        else if (fecha !== 'ALL' && r.f !== fecha) return false;
+        const esColtel = unif ? r.op === 'COLTEL' : state.operador === 'COLTEL';
+        const sinFechaHoy = esColtel && sumaSinFecha && r.f === 'Sin fecha';
+        if (!sinFechaHoy) {
+          if (fecha === 'LATEST') { if (r.f !== state.unif.latest[r.op]) return false; }
+          else if (fecha !== 'ALL' && r.f !== fecha) return false;
+        }
         if (q) {
           const hay = `${r.t} ${r.so} ${r.cs} ${r.d} ${r.eo || ''}`.toLowerCase();
           if (!hay.includes(q)) return false;
@@ -2355,7 +2368,7 @@
       // En la unificada se suman las suspendidas de Coltel (BD_Suspendidas si existe) y las fallidas de Tigo
       const suspRows = fuenteSusp
         ? [...fs.rows, ...data.filter(r => r.e === 'Suspendido' && r.op === 'TIGO')]
-        : data.filter(r => r.e === 'Suspendido');
+        : data.filter(r => r.e === 'Suspendido' && r.f !== 'Sin fecha');
       const suspColtel = data.filter(r => r.e === 'Suspendido' && (!r.op || r.op === 'COLTEL')).reduce((s, r) => s + r.c, 0);
       suspRows.forEach(r => {
         totalSusp += r.c;
@@ -3223,7 +3236,7 @@
         const fs = getFilteredSusp();
         return [...fs.rows, ...(esUnificada() ? data.filter(r => r.e === 'Suspendido' && r.op === 'TIGO') : [])];
       }
-      return data.filter(r => r.e === 'Suspendido');
+      return data.filter(r => r.e === 'Suspendido' && r.f !== 'Sin fecha');
     }
 
     function renderImputabilidad(data) {
@@ -3405,7 +3418,7 @@
       const fsP = fuenteSusp ? getFilteredSusp() : null;
       const filasP = fuenteSusp
         ? [...fsP.rows, ...(esUnificada() ? data.filter(r => r.e === 'Suspendido' && r.op === 'TIGO') : [])]
-        : (soloSusp ? data.filter(r => r.e === 'Suspendido') : data);
+        : (soloSusp ? data.filter(r => r.e === 'Suspendido' && r.f !== 'Sin fecha') : data.filter(r => r.f !== 'Sin fecha'));
       const codMap = new Map();
       let totalFilas = 0, totalConCodigo = 0;
       filasP.forEach(r => {
@@ -3420,9 +3433,9 @@
       document.getElementById('titulo-pareto').textContent = fuenteSusp
         ? (esUnificada() ? 'Análisis Pareto · Suspensión (BD_Suspendidas) y Fallida (BD_TIGO)' : 'Análisis Pareto · Causales de Suspensión (BD_Suspendidas)')
         : esUnificada()
-          ? 'Análisis Pareto · Suspendidas Coltel y Fallidas Tigo'
+          ? 'Análisis Pareto · Suspendidas Coltel y Tigo'
           : soloSusp
-          ? `Análisis Pareto · ${state.operador === 'TIGO' ? 'Motivos de Fallida' : 'Causales de Suspensión'} (${cfg().hoja})`
+          ? `Análisis Pareto · Causales de Suspensión (${cfg().hoja})`
           : 'Análisis Pareto · Códigos de Gestión (BD_Coltel)';
       let capP;
       if (!fuenteSusp && soloSusp) {
