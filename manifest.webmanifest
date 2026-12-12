@@ -1,0 +1,18 @@
+{
+  "id": "./?app=t0-reparaciones",
+  "name": "Tablero Operación T0 Costa · Reparaciones",
+  "short_name": "T0 Repa",
+  "description": "Seguimiento de reparaciones (averías), productividad técnica y causales en terreno.",
+  "lang": "es-CO",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f1f5f9",
+  "theme_color": "#0f172a",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
